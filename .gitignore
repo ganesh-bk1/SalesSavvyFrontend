@@ -12,6 +12,10 @@ build/
 .env.local
 .env.development.local
 .env.production.local
+.git
+Dockerfile
+docker-compose.yml
+.env
 
 ############################
 # Logs

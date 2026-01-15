@@ -129,7 +129,7 @@ const AdminDashboard = () => {
   const handleViewUserSubmit = async ({ userId }) => {
     try {
       const response = await fetch("http://localhost:9090/admin/user/getbyid", {
-        method: "POST",
+        method: "GET",
         credentials: "include",
         headers: {
           "Content-Type": "application/json",
@@ -160,7 +160,7 @@ const AdminDashboard = () => {
         const response = await fetch(
           "http://localhost:9090/admin/user/getbyid",
           {
-            method: "POST",
+            method: "GET",
             credentials: "include",
             headers: {
               "Content-Type": "application/json",
