@@ -16,7 +16,7 @@ const CartPage = () => {
   useEffect(() => {
     const fetchCartItems = async () => {
       try {
-        const response = await fetch("http://localhost:9090/api/cart/items", {
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/api/cart/items`, {
           credentials: "include", // Include session cookie
         });
         if (!response.ok) throw new Error("Failed to fetch cart items");
@@ -48,7 +48,7 @@ const CartPage = () => {
   }, [cartItems]);
 
   useEffect(() => {
-  fetch("http://localhost:9090/api/cart/items", { credentials: "include" })
+  fetch(`${import.meta.env.VITE_API_URL}/api/cart/items`, { credentials: "include" })
     .then((res) => res.json())
     .then((data) => setShipping(data?.cart?.shipping ?? 0))
     .catch((err) => console.error("Error fetching shipping:", err));
@@ -57,7 +57,7 @@ const CartPage = () => {
   // Remove item from the cart
   const handleRemoveItem = async (productId) => {
     try {
-      const response = await fetch("http://localhost:9090/api/cart/delete", {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/cart/delete`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -78,7 +78,7 @@ const CartPage = () => {
         handleRemoveItem(productId);
         return;
       }
-      const response = await fetch("http://localhost:9090/api/cart/update", {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/cart/update`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -115,7 +115,7 @@ const CartPage = () => {
       };
 
       // Create Razorpay order via backend
-      const response = await fetch("http://localhost:9090/api/payment/create", {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/payment/create`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -127,7 +127,7 @@ const CartPage = () => {
 
       // Open Razorpay checkout interface
       const options = {
-        key: "rzp_test_RqluYPxeaWy1jI", // Replace with your Razorpay Key ID
+        key: import.meta.env.VITE_RAZORPAY_KEY_ID, // Replace with your Razorpay Key ID
         amount: subtotal * 100, // Razorpay expects amount in paise
         currency: "INR",
         name: "SalesSavvy",
@@ -136,7 +136,7 @@ const CartPage = () => {
         handler: async function (response) {
           try {
             // Payment success, verify on backend
-            const verifyResponse = await fetch("http://localhost:9090/api/payment/verify", {
+            const verifyResponse = await fetch(`${import.meta.env.VITE_API_URL}/api/payment/verify`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               credentials: "include",
