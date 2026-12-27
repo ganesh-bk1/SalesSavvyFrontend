@@ -88,7 +88,7 @@ const CartPage = () => {
               : item
           )
         );
-      } else throw new Error("Failed to update quantity");
+      } else alert(await response.text());
     } catch (error) {
       console.error("Error updating quantity:", error);
     }
