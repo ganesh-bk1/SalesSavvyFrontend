@@ -506,13 +506,8 @@ const ModifyUserFormComponent = ({ onClose }) => {
 
       if (!userid) return;
 
-      const response = await fetch("http://localhost:9090/admin/user/getbyid", {
-        method: "POST",
+      const response = await fetch(`http://localhost:9090/admin/user/${userid}`, {
         credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ userId: userid }), // Ensure userId is correctly passed
       });
 
       if (response.ok) {
@@ -571,8 +566,6 @@ const ModifyUserFormComponent = ({ onClose }) => {
             type="text"
             id="user-id"
             name="user-id"
-            value={userId}
-            onChange={(e) => userId(e.target.value)}
           />
         </div>
         <button type="submit">Get User</button>
@@ -590,8 +583,8 @@ const ModifyUserFormComponent = ({ onClose }) => {
               type="text"
               id="user-id"
               name="user-id"
-              value="17"
-              readonly
+              value={userId}
+              readOnly
             />
           </div>
           <div className="modal-form-item">

@@ -128,13 +128,8 @@ const AdminDashboard = () => {
 
   const handleViewUserSubmit = async ({ userId }) => {
     try {
-      const response = await fetch("http://localhost:9090/admin/user/getbyid", {
-        method: "GET",
+      const response = await fetch(`http://localhost:9090/admin/user/${userId}`, {
         credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ userId }), // Send userId in request body
       });
       if (response.ok) {
         const data = await response.json();
