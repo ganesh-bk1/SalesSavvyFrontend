@@ -10,6 +10,7 @@ const CartPage = () => {
   const [username, setUsername] = useState("");
   const [subtotal, setSubtotal] = useState(0);
   const navigate = useNavigate(); // To redirect users after successful payment
+  const [shipping, setShipping] = useState(0);
 
   // Fetch cart items on component load
   useEffect(() => {
@@ -44,6 +45,13 @@ const CartPage = () => {
       .reduce((total, item) => total + parseFloat(item.total_price), 0)
       .toFixed(2);
     setSubtotal(total);
+  }, [cartItems]);
+
+  useEffect(() => {
+  fetch("http://localhost:9090/api/cart/items", { credentials: "include" })
+    .then((res) => res.json())
+    .then((data) => setShipping(data?.cart?.shipping ?? 0))
+    .catch((err) => console.error("Error fetching shipping:", err));
   }, [cartItems]);
 
   // Remove item from the cart
@@ -169,8 +177,6 @@ const CartPage = () => {
   };
 
   const totalProducts = () => cartItems.reduce((acc, item) => acc + item.quantity, 0);
-
-  const shipping = (5.0 * 74).toFixed(2); // Hardcoded shipping value
 
   if (cartItems.length === 0) {
     return (
