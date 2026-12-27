@@ -66,7 +66,7 @@ const AdminDashboard = () => {
 
   const handleLogout = async () => {
     try {
-      const response = await fetch("http://localhost:9090/api/auth/logout", {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/logout`, {
         method: "POST",
         credentials: "include",
       });
@@ -84,7 +84,7 @@ const AdminDashboard = () => {
   // Handlers for each modal action
   const handleAddProductSubmit = async (productData) => {
     try {
-      const response = await fetch("http://localhost:9090/admin/products/add", {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/products/add`, {
         method: "POST",
         credentials: "include",
         headers: {
@@ -103,7 +103,7 @@ const AdminDashboard = () => {
   const handleDeleteProductSubmit = async ({ productId }) => {
     try {
       const response = await fetch(
-        "http://localhost:9090/admin/products/delete",
+        `${import.meta.env.VITE_API_URL}/admin/products/delete`,
         {
           method: "DELETE",
           credentials: "include",
@@ -128,7 +128,7 @@ const AdminDashboard = () => {
 
   const handleViewUserSubmit = async ({ userId }) => {
     try {
-      const response = await fetch(`http://localhost:9090/admin/user/${userId}`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/user/${userId}`, {
         credentials: "include",
       });
       if (response.ok) {
@@ -153,7 +153,7 @@ const AdminDashboard = () => {
       try {
         console.log("Fetching user details for ID:", data.userId); // Debugging
         const response = await fetch(
-          "http://localhost:9090/admin/user/getbyid",
+          `${import.meta.env.VITE_API_URL}/admin/user/getbyid`,
           {
             method: "GET",
             credentials: "include",
@@ -182,7 +182,7 @@ const AdminDashboard = () => {
       try {
         console.log("Updating user details:", data); // Debugging
         const response = await fetch(
-          "http://localhost:9090/admin/user/modify",
+          `${import.meta.env.VITE_API_URL}/admin/user/modify`,
           {
             method: "PUT",
             credentials: "include",
@@ -212,7 +212,7 @@ const AdminDashboard = () => {
   const handleMonthlyBusiness = async (data) => {
     try {
       const response = await fetch(
-        `http://localhost:9090/admin/business/monthly?month=${data?.month}&year=${data?.year}`,
+        `${import.meta.env.VITE_API_URL}/admin/business/monthly?month=${data?.month}&year=${data?.year}`,
         {
           method: "GET",
           credentials: "include",
@@ -240,7 +240,7 @@ const AdminDashboard = () => {
   const handleDailyBusiness = async (data) => {
     try {
       const response = await fetch(
-        `http://localhost:9090/admin/business/daily?date=${data?.date}`,
+        `${import.meta.env.VITE_API_URL}/admin/business/daily?date=${data?.date}`,
         {
           method: "GET",
           credentials: "include",
@@ -268,7 +268,7 @@ const AdminDashboard = () => {
   const handleYearlyBusiness = async (data) => {
     try {
       const response = await fetch(
-        `http://localhost:9090/admin/business/yearly?year=${data?.year}`,
+        `${import.meta.env.VITE_API_URL}/admin/business/yearly?year=${data?.year}`,
         {
           method: "GET",
           credentials: "include",
@@ -296,7 +296,7 @@ const AdminDashboard = () => {
   const handleOverallBusiness = async () => {
     try {
       const response = await fetch(
-        `http://localhost:9090/admin/business/overall`,
+        `${import.meta.env.VITE_API_URL}/admin/business/overall`,
         {
           method: "GET",
           credentials: "include",
