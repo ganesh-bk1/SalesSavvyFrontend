@@ -79,7 +79,7 @@ export default function CustomerHomePage() {
       if (response.ok) {
         fetchCartCount(); // Update cart count
       } else {
-        console.error('Failed to add product to cart');
+        alert(await response.text());
       }
     } catch (error) {
       console.error('Error adding product to cart:', error);
