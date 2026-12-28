@@ -92,6 +92,11 @@ const AdminDashboard = () => {
         },
         body: JSON.stringify(productData),
       });
+
+      if (!response.ok) {
+        alert(await response.text());
+        return;
+      }
       const data = await response.json();
       setResponse({ product: data, imageUrl: productData.imageUrl });
       setModalType("addProduct");
